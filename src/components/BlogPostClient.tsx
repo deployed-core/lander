@@ -405,6 +405,21 @@ export default function BlogPostClient({ slug }: { slug: string }) {
             padding: 20px !important;
           }
         }
+        @media (max-width: 800px) {
+          .fig-metric-strip {
+            grid-template-columns: 1fr !important;
+          }
+          .fig-metric-strip > div {
+            border-left: 0 !important;
+            padding-left: var(--space-4) !important;
+          }
+          .fig-metric-strip > div + div {
+            border-top: 1px solid var(--border-hairline);
+          }
+          .fig-conversion {
+            padding: var(--space-6) !important;
+          }
+        }
         .blog-case-study {
           border-top: 1px solid var(--border-hairline);
           max-width: 700px;
@@ -541,6 +556,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
       </div>
 
       {/* Hero image */}
+      {post.coverInHero !== false && (
       <div
         style={{
           maxWidth: 1200,
@@ -603,6 +619,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
           )}
         </div>
       </div>
+      )}
 
       {/* Post header */}
       <header
@@ -876,19 +893,35 @@ export default function BlogPostClient({ slug }: { slug: string }) {
             switch (block.type) {
               case "heading":
                 return (
-                  <h2
-                    key={i}
-                    id={block.id}
-                    style={{
-                      font: "var(--heading-1)",
-                      color: "var(--text-strong)",
-                      marginTop: i === 0 ? 0 : "var(--space-12)",
-                      marginBottom: "var(--space-4)",
-                      scrollMarginTop: 90,
-                    }}
-                  >
-                    {block.text}
-                  </h2>
+                  <div key={i}>
+                    {block.kicker && (
+                      <p
+                        style={{
+                          font: "var(--eyebrow)",
+                          letterSpacing: "var(--eyebrow-track)",
+                          textTransform: "uppercase",
+                          color: "var(--blue-600)",
+                          marginTop: i === 0 ? 0 : "var(--space-12)",
+                          marginBottom: "var(--space-3)",
+                        }}
+                      >
+                        {block.kicker}
+                      </p>
+                    )}
+                    <h2
+                      id={block.id}
+                      style={{
+                        font: "var(--heading-1)",
+                        color: "var(--text-strong)",
+                        marginTop: block.kicker ? 0 : (i === 0 ? 0 : "var(--space-12)"),
+                        marginBottom: "var(--space-4)",
+                        scrollMarginTop: 90,
+                        ...(block.kicker ? { paddingTop: "var(--space-6)", borderTop: "1px solid var(--border-hairline)" } : {}),
+                      }}
+                    >
+                      {block.text}
+                    </h2>
+                  </div>
                 );
               case "subheading":
                 return (
@@ -2424,6 +2457,187 @@ export default function BlogPostClient({ slug }: { slug: string }) {
                       ))}
                     </div>
                   </details>
+                );
+              case "figure-conversion":
+                return (
+                  <figure
+                    key={i}
+                    className="fig-conversion"
+                    style={{
+                      margin: "var(--space-6) 0 var(--space-2)",
+                      background: "var(--blue-850)",
+                      border: "1px solid var(--blue-800)",
+                      borderRadius: "var(--radius-lg)",
+                      overflow: "hidden",
+                      color: "var(--paper-050)",
+                      padding: "var(--space-8) var(--space-8) var(--space-6)",
+                    }}
+                  >
+                    <div
+                      style={{
+                        font: "var(--label)",
+                        letterSpacing: "var(--label-track)",
+                        textTransform: "uppercase",
+                        color: "rgba(212,220,255,.7)",
+                        marginBottom: "var(--space-5)",
+                      }}
+                    >
+                      {block.label}
+                    </div>
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "baseline",
+                        gap: 18,
+                        marginBottom: "var(--space-3)",
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontFamily: "var(--font-display)",
+                          fontSize: "clamp(32px, 4vw, 42px)",
+                          color: "rgba(212,220,255,.5)",
+                        }}
+                      >
+                        {block.startValue}
+                      </span>
+                      <span
+                        style={{
+                          color: "rgba(212,220,255,.5)",
+                          fontSize: 28,
+                        }}
+                      >
+                        &#8599;
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: "var(--font-display)",
+                          fontSize: "clamp(56px, 7vw, 80px)",
+                          letterSpacing: "-0.03em",
+                          lineHeight: 0.9,
+                        }}
+                      >
+                        {block.endValue}
+                      </span>
+                    </div>
+                    <p
+                      style={{
+                        font: "var(--body-sm)",
+                        color: "rgba(212,220,255,.6)",
+                        margin: "0 0 var(--space-6)",
+                      }}
+                    >
+                      {block.description}
+                    </p>
+                    <div style={{ display: "grid", gap: 10 }}>
+                      {block.bars.map((bar, bi) => (
+                        <div
+                          key={bi}
+                          style={{
+                            display: "grid",
+                            gridTemplateColumns: "70px 1fr 36px",
+                            gap: 12,
+                            alignItems: "center",
+                            font: "var(--body-sm)",
+                          }}
+                        >
+                          <span style={{ color: "rgba(212,220,255,.6)" }}>
+                            {bar.label}
+                          </span>
+                          <div
+                            style={{
+                              height: 7,
+                              background: "rgba(255,255,255,.12)",
+                              borderRadius: 3,
+                            }}
+                          >
+                            <div
+                              style={{
+                                height: "100%",
+                                width: `${bar.percent}%`,
+                                background:
+                                  bi === 0
+                                    ? "rgba(164,186,164,.6)"
+                                    : "var(--blue-300)",
+                                borderRadius: 3,
+                              }}
+                            />
+                          </div>
+                          <span style={{ textAlign: "right" }}>
+                            {bar.display}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                    <p
+                      style={{
+                        font: "var(--body-sm)",
+                        color: "rgba(212,220,255,.45)",
+                        borderTop: "1px solid rgba(255,255,255,.12)",
+                        paddingTop: "var(--space-4)",
+                        marginTop: "var(--space-5)",
+                        marginBottom: 0,
+                        lineHeight: 1.6,
+                      }}
+                    >
+                      {block.footnote}
+                    </p>
+                  </figure>
+                );
+              case "figure-metric-strip":
+                return (
+                  <div
+                    key={i}
+                    className="fig-metric-strip"
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: `repeat(${block.metrics.length}, 1fr)`,
+                      borderTop: "1px solid var(--border-hairline)",
+                      borderBottom: "1px solid var(--border-hairline)",
+                      margin: "0 0 var(--space-8)",
+                    }}
+                  >
+                    {block.metrics.map((m, mi) => (
+                      <div
+                        key={mi}
+                        style={{
+                          padding: "var(--space-5) var(--space-4)",
+                          display: "flex",
+                          gap: 14,
+                          alignItems: "center",
+                          ...(mi > 0
+                            ? {
+                                borderLeft:
+                                  "1px solid var(--border-hairline)",
+                                paddingLeft: "var(--space-6)",
+                              }
+                            : {}),
+                        }}
+                      >
+                        <strong
+                          style={{
+                            fontFamily: "var(--font-display)",
+                            fontSize: "clamp(28px, 3vw, 38px)",
+                            letterSpacing: "-0.02em",
+                            whiteSpace: "nowrap",
+                            color: "var(--text-strong)",
+                          }}
+                        >
+                          {m.value}
+                        </strong>
+                        <span
+                          style={{
+                            font: "var(--body-sm)",
+                            lineHeight: 1.5,
+                            maxWidth: 120,
+                            color: "var(--text-muted)",
+                          }}
+                        >
+                          {m.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 );
               case "invitation":
                 return (

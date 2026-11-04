@@ -1,6 +1,6 @@
 export type ContentBlock =
   | { type: "paragraph"; text: string; lead?: boolean }
-  | { type: "heading"; text: string; id: string }
+  | { type: "heading"; text: string; id: string; kicker?: string }
   | { type: "subheading"; text: string; id: string }
   | { type: "quote"; text: string; attribution?: string }
   | { type: "list"; items: string[] }
@@ -121,6 +121,19 @@ export type ContentBlock =
       lenses: { title: string; description: string }[];
     }
   | {
+      type: "figure-conversion";
+      label: string;
+      startValue: string;
+      endValue: string;
+      description: string;
+      bars: { label: string; percent: number; display: string }[];
+      footnote: string;
+    }
+  | {
+      type: "figure-metric-strip";
+      metrics: { value: string; label: string }[];
+    }
+  | {
       type: "figure-deployment";
       label: string;
       sublabel: string;
@@ -152,6 +165,7 @@ export interface BlogPost {
   };
   gradient: string;
   coverImage?: string;
+  coverInHero?: boolean;
   coverPosition?: string;
   keywords: string[];
   content: ContentBlock[];
@@ -184,6 +198,322 @@ const dibyoMajumder = {
 };
 
 export const posts: BlogPost[] = [
+  {
+    slug: "deployed-physiotherapy-case-study",
+    date: "4 Nov 2026",
+    isoDate: "2026-11-04",
+    title: "Better conversations. More patients coming back.",
+    tag: "Industry",
+    description:
+      "How Deployed connected patient context, scheduling and AI voice agents to improve patient engagement at a physiotherapy clinic, through three progressive iterations.",
+    readingTime: 5,
+    author: deployedTeam,
+    gradient:
+      "linear-gradient(135deg, #0d2818 0%, #325b45 50%, #4a8c6a 100%)",
+    coverImage: "/assets/blog-deployed-physiotherapy-case-study-preview.png",
+    coverInHero: false,
+    keywords: [
+      "physiotherapy AI",
+      "healthcare AI",
+      "patient engagement",
+      "AI voice agent",
+      "call-to-booking conversion",
+      "clinic automation",
+      "patient follow-up",
+      "AI case study",
+      "Deployed",
+    ],
+    content: [
+      {
+        type: "figure-conversion",
+        label: "The conversion journey",
+        startValue: "20%",
+        endValue: "80%",
+        description: "Reported call-to-booking conversion",
+        bars: [
+          { label: "Baseline", percent: 20, display: "20%" },
+          { label: "Context", percent: 50, display: "50%" },
+          { label: "Right timing", percent: 70, display: "70%" },
+          { label: "24/7 inbound", percent: 80, display: "80%" },
+        ],
+        footnote:
+          "Follow-up conversion through iteration two. Iteration three expands to inbound and new-patient enquiries.",
+      },
+      {
+        type: "figure-metric-strip",
+        metrics: [
+          { value: "60 min", label: "daily information-gathering time saved" },
+          { value: "4 hrs", label: "daily outbound calling time saved" },
+          { value: "24/7", label: "inbound enquiry and booking support" },
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "For a physiotherapy clinic, the next appointment is part of an ongoing care journey. Yet the person calling to arrange it may have little visibility into that journey.",
+        lead: true,
+      },
+      {
+        type: "paragraph",
+        text: "At the clinic Deployed worked with, follow-up appointments accounted for approximately 80% of recurring revenue. The front desk carried the responsibility of bringing patients back, but only 20% of follow-up calls converted into bookings.",
+      },
+      {
+        type: "paragraph",
+        text: "Staff were spending time preparing for and making calls, while the information needed for a meaningful conversation remained scattered across clinical records, prescriptions, calendars, and scheduling sheets.",
+      },
+      {
+        type: "paragraph",
+        text: "Deployed identified this workflow as a focused opportunity: improve the patient’s experience of follow-up while reducing the effort required to deliver it.",
+      },
+      {
+        type: "figure-journey",
+        label: "The system’s evolution",
+        steps: [
+          {
+            number: "00",
+            title: "Manual follow-ups",
+            description:
+              "Staff gather information across systems, then call patients to arrange follow-ups. Conversion: 20%.",
+          },
+          {
+            number: "01",
+            title: "Context for the team",
+            description:
+              "An AI assistance layer brings patient information and therapist availability together. Conversion: 50%.",
+          },
+          {
+            number: "02",
+            title: "Outbound voice + timing",
+            description:
+              "The same context powers a voice agent that calls when patients are available. Conversion: 70%.",
+          },
+          {
+            number: "03",
+            title: "Inbound care, 24/7",
+            description:
+              "The infrastructure expands to new-patient enquiries and existing-patient calls, around the clock. Conversion: 80%.",
+          },
+        ],
+        checkpoint:
+          "An additive approach: the clinic’s existing records, tools, and scheduling process remain the foundation at every stage.",
+      },
+      {
+        type: "heading",
+        text: "The challenge: calling without the full picture",
+        id: "challenge",
+      },
+      {
+        type: "paragraph",
+        text: "The front desk knew a patient was due for a follow-up. Understanding how to make that conversation relevant required more work.",
+      },
+      {
+        type: "paragraph",
+        text: "What condition was the patient receiving treatment for? What did the prescribed care plan involve? Why did the clinician recommend another visit? When was the patient’s preferred therapist available?",
+      },
+      {
+        type: "paragraph",
+        text: "The answers lived in different places. Staff had to piece them together before calling, or conduct the conversation with incomplete context.",
+      },
+      {
+        type: "paragraph",
+        text: "A call intended to support ongoing care could become a routine request to book another appointment.",
+      },
+      {
+        type: "paragraph",
+        text: "Our starting question was clear:",
+      },
+      {
+        type: "pull-quote",
+        text: "How could we help the front desk conduct more personalised follow-ups, increase bookings, and spend less time coordinating information?",
+      },
+      {
+        type: "heading",
+        text: "Iteration one: equip the front desk with patient context",
+        id: "iteration-one",
+        kicker: "ITERATION 01",
+      },
+      {
+        type: "paragraph",
+        text: "We began by understanding how the team worked: the systems they used, the information they searched for, and the conversations they had with patients.",
+      },
+      {
+        type: "paragraph",
+        text: "The first iteration introduced a silent AI assistant that prepared the front-desk staff for each call. It brought together the patient’s condition, prescribed care plan, clinician-provided follow-up guidance, and therapist availability.",
+      },
+      {
+        type: "paragraph",
+        text: "Alongside that context, staff received guided conversation pointers to help them discuss the next visit in a way that was relevant to the patient.",
+      },
+      {
+        type: "paragraph",
+        text: "The conversation could now connect the proposed appointment to the patient’s care journey and offer a suitable slot with their preferred therapist.",
+      },
+      {
+        type: "list",
+        items: [
+          "60 minutes saved daily on gathering information from multiple sources.",
+          "Call-to-booking conversion increased from 20% to 50%.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "This first iteration showed that giving the team better context could improve both operational efficiency and the quality of patient engagement.",
+      },
+      {
+        type: "heading",
+        text: "Iteration two: automate follow-ups and reach patients at the right time",
+        id: "iteration-two",
+        kicker: "ITERATION 02",
+      },
+      {
+        type: "paragraph",
+        text: "With contextual assistance established, we extended the same foundation to an outbound AI voice agent.",
+      },
+      {
+        type: "paragraph",
+        text: "The agent connected with the clinic’s health management systems and existing scheduling management sheet, bringing patient context and appointment availability into the conversation.",
+      },
+      {
+        type: "paragraph",
+        text: "It could place scheduled calls, check whether it was a convenient time to speak, conduct a care check-in, understand patient concerns, explain follow-up guidance from the care plan, and help arrange the next appointment.",
+      },
+      {
+        type: "paragraph",
+        text: "The next improvement came from aligning calls with the patient’s availability. Even a relevant conversation needs to happen when the patient has time to engage.",
+      },
+      {
+        type: "paragraph",
+        text: "By combining personalised context with better timing, conversion increased from 50% to 70%—another 20 percentage points, reaching 50 percentage points above the original baseline.",
+      },
+      {
+        type: "paragraph",
+        text: "The voice agent also saved four hours of daily outbound calling time, freeing the front desk to focus on in-clinic patients and work requiring human attention.",
+      },
+      {
+        type: "paragraph",
+        text: "The experience was designed to feel warm and conversational, informed by the patient’s prescribed care, and helpful in moving towards an appropriate booking.",
+      },
+      {
+        type: "heading",
+        text: "Iteration three: handle inbound enquiries and welcome new patients, 24/7",
+        id: "iteration-three",
+        kicker: "ITERATION 03",
+      },
+      {
+        type: "paragraph",
+        text: "The third iteration expanded the system to incoming calls from existing and prospective patients.",
+      },
+      {
+        type: "paragraph",
+        text: "Using the same connected infrastructure, the voice agent could capture initial enquiries, understand requirements, guide patients towards the appropriate specialty or clinician for an initial assessment, and support appointment scheduling.",
+      },
+      {
+        type: "paragraph",
+        text: "This brought the benefits of contextual engagement to the beginning of the patient journey.",
+      },
+      {
+        type: "paragraph",
+        text: "New patients could receive attention whenever they called. Existing patients could access scheduling support beyond front-desk operating hours. The team was also freed from handling routine initial enquiries.",
+      },
+      {
+        type: "paragraph",
+        text: "With effective new-patient engagement and 24/7 inbound coverage, reported call-to-booking conversion reached 80%, a further 10-percentage-point improvement.",
+      },
+      {
+        type: "paragraph",
+        text: "The scope now covered both ongoing follow-up engagement and the first interaction with a new patient.",
+      },
+      {
+        type: "heading",
+        text: "Connected operations, visible performance",
+        id: "connected",
+      },
+      {
+        type: "paragraph",
+        text: "Across the workflow, agents recorded interactions and outcomes in the clinic’s CRM. A visual dashboard gave the team visibility into performance and booking outcomes.",
+      },
+      {
+        type: "paragraph",
+        text: "This connected outreach, enquiry handling, and scheduling to a shared operational record. The clinic could see how the workflow was performing and use conversation insights to guide further improvements.",
+      },
+      {
+        type: "paragraph",
+        text: "Each call created an opportunity to understand patient needs more clearly and refine the experience over time.",
+      },
+      {
+        type: "heading",
+        text: "The results: more bookings and more capacity",
+        id: "results",
+      },
+      {
+        type: "figure-metrics",
+        label: "Results across iterations",
+        caption:
+          "The first two iterations measured follow-up conversion. The third broadened the workflow to include inbound and new-patient enquiries; its reported conversion figure reflects that expanded scope.",
+        headers: [
+          "Stage",
+          "Operational improvement",
+          "Reported call-to-booking conversion",
+        ],
+        rows: [
+          [
+            "Baseline",
+            "Follow-up calls with fragmented patient context",
+            "20%",
+          ],
+          [
+            "Iteration one",
+            "Patient context and guided conversations for front-desk staff",
+            "50%",
+          ],
+          [
+            "Iteration two",
+            "Contextual voice agents calling around patient availability",
+            "70%",
+          ],
+          [
+            "Iteration three",
+            "24/7 inbound handling, including new-patient enquiries",
+            "80%",
+          ],
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Alongside the conversion gains, the clinic saved 60 minutes daily on information gathering in the first iteration and four hours daily on outbound calling in the second.",
+      },
+      {
+        type: "paragraph",
+        text: "These improvements gave the clinic more capacity to engage patients without increasing routine front-desk calling work at the same pace.",
+      },
+      {
+        type: "heading",
+        text: "One workflow, meaningful business impact",
+        id: "approach",
+      },
+      {
+        type: "paragraph",
+        text: "Deployed started with a specific operational challenge closely tied to patient experience and recurring revenue.",
+      },
+      {
+        type: "paragraph",
+        text: "We first equipped the team with the information they needed. We then extended that context to voice agents, improved call timing, and expanded the system to support incoming enquiries around the clock.",
+      },
+      {
+        type: "paragraph",
+        text: "Each iteration addressed a clear constraint and built on the infrastructure already in place.",
+      },
+      {
+        type: "paragraph",
+        text: "For the clinic, the outcome was more effective patient engagement, higher booking conversion, and greater capacity for the front desk to focus on the people in front of them.",
+      },
+      {
+        type: "invitation",
+        title:
+          "Want to identify where AI could improve patient experience and operational capacity in your clinic?",
+        description: "Get in touch with the Deployed team.",
+      },
+    ],
+  },
   {
     slug: "deployed-launches-in-the-uae",
     date: "24 Oct 2026",
