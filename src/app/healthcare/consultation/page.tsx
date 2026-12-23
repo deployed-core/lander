@@ -1,16 +1,17 @@
 import { getCountries, getCountryCallingCode } from "libphonenumber-js/min";
 import type { Metadata } from "next";
 import ConsultationForm from "./ConsultationForm";
+import ConsultationLink from "./ConsultationLink";
 import Illustration from "./Illustration";
 import HeroFilm from "./HeroFilm";
 import s from "./consultation.module.css";
 
-const title = "Healthcare has more room to grow with AI";
+const title = "Get in Touch | Unlocking Healthcare AI – Deployed";
 const description = "Discover where AI could create the most value within your healthcare organisation through a complimentary consultation with our team.";
 const url = "https://healthcare.deployed.md/";
 const images = [url + "assets/consultation/poster.jpg"];
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   alternates: { canonical: url },
   openGraph: { title, description, url, images },
@@ -53,19 +54,17 @@ export default function ConsultationPage() {
             <header className={s.header}>
               <a href={company}>{logo}</a>
               <nav aria-label="Healthcare">
-                <a href="#possibilities">Possibilities</a>
-                <a className={s.outline} href="#form">Free consultation <span aria-hidden="true">↘</span></a>
+                <ConsultationLink>Free consultation</ConsultationLink>
               </nav>
             </header>
             <div className={s.intro}>
               <div className={s.eyebrow}><Pulse />Deployed for healthcare</div>
               <h1 id="headline">Healthcare has more<br /> room to <em>grow with AI.</em></h1>
               <p>Bring intelligent automation into your everyday operations. Enable your teams to serve more patients, reduce operational costs and deliver better patient experiences.</p>
-              <a className={s.button} href="#form">Discover Your AI Potential <span aria-hidden="true">↘</span></a>
+              <ConsultationLink>Discover Your AI Potential</ConsultationLink>
               <small>For independent practitioners, clinics, hospitals and healthcare networks.</small>
             </div>
             <div className={s.heroBottom}>
-              <a href="#possibilities"><span aria-hidden="true">↓</span> Scroll to explore</a>
               <HeroFilm />
             </div>
           </div>
@@ -94,17 +93,16 @@ export default function ConsultationPage() {
               <p>We bring deep expertise in Applied AI and the engineering capabilities to design and implement custom AI workflows around your existing healthcare operations.</p>
               <p>We help you identify what’s worth automating, build it and measure its impact.</p>
             </div>
-            <a href="#form" className={s.button}>Explore Your Opportunities <span aria-hidden="true">↓</span></a>
+            <ConsultationLink>Explore Your Opportunities</ConsultationLink>
           </div>
         </section>
 
-        <section id="form" className={s.consultation} aria-labelledby="form-title">
+        <section id="form" className={s.consultation} aria-labelledby="form-title" tabIndex={-1}>
           <div className={s.wrap}>
             <div className={s.formHeader}>
               <a href="#overview" aria-label="Deployed healthcare overview">
                 <img src="/assets/logo-horizontal-white.png" alt="Deployed" width="132" height="29" />
               </a>
-              <a href="#overview">Back to overview <span aria-hidden="true">↑</span></a>
             </div>
             <div className={s.invite}>
               <h2 id="form-title">Let’s explore what AI can do <em>for you.</em></h2>
