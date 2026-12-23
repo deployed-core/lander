@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
+import AnnouncementBar from "@/components/AnnouncementBar";
 import SiteFooter from "@/components/SiteFooter";
 import { posts } from "@/data/posts";
 
@@ -114,7 +115,8 @@ export default function BlogPage() {
         }
       `}</style>
 
-      <SiteNav active="Blog" tone="navy-solid" />
+      <AnnouncementBar tone="light" />
+      <SiteNav active="Blog" tone="light" />
 
       {/* Hero / eyebrow */}
       <section
@@ -179,6 +181,7 @@ export default function BlogPage() {
                   width: "100%",
                   height: "100%",
                   objectFit: "cover",
+                  objectPosition: featured.coverPosition || "center",
                 }}
               />
             ) : (
@@ -435,6 +438,7 @@ export default function BlogPage() {
                             width: "100%",
                             height: "100%",
                             objectFit: "cover",
+                            objectPosition: post.coverPosition || "center",
                           }}
                         />
                       ) : (

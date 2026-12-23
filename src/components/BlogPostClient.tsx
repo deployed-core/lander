@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
+import AnnouncementBar from "@/components/AnnouncementBar";
 import SiteFooter from "@/components/SiteFooter";
 import {
   getPostBySlug,
@@ -10,6 +11,150 @@ import {
   getAdjacentPosts,
   type ContentBlock,
 } from "@/data/posts";
+
+function ReferenceLogos({
+  items,
+}: {
+  items: { logo?: string; title?: string; text: string; url: string; description?: string }[];
+}) {
+  const [active, setActive] = useState<number | null>(null);
+
+  return (
+    <>
+      <div className="ref-logos-row">
+        {items.map((ref, j) => (
+          <div
+            key={j}
+            className="ref-logo-pill"
+            data-active={active === j}
+            onMouseEnter={() => setActive(j)}
+            onMouseLeave={() => setActive(null)}
+            onClick={() => setActive(active === j ? null : j)}
+          >
+            <div className="ref-logo-pill__logo">
+              {ref.logo && (
+                <img
+                  src={ref.logo}
+                  alt={ref.title || ""}
+                  className="ref-logo-pill__img"
+                />
+              )}
+            </div>
+            <div className="ref-logo-pill__body">
+              <p className="ref-logo-pill__desc">
+                {ref.description || ref.text}
+              </p>
+              <a
+                href={ref.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="ref-logo-pill__link"
+              >
+                Read more &rarr;
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+      <style>{`
+        .ref-logos-row {
+          display: flex;
+          gap: var(--space-3);
+          align-items: stretch;
+        }
+        .ref-logo-pill {
+          display: flex;
+          align-items: center;
+          gap: var(--space-5);
+          flex: 1 1 0;
+          min-width: 0;
+          background: var(--surface-card);
+          border: 1px solid var(--border-hairline);
+          border-radius: var(--radius-lg);
+          padding: var(--space-5) var(--space-6);
+          cursor: pointer;
+          transition: flex 0.35s ease, border-color 0.2s, box-shadow 0.2s;
+          overflow: hidden;
+        }
+        .ref-logo-pill[data-active="true"] {
+          flex: 3.5 1 0;
+          border-color: var(--border-subtle);
+          box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .ref-logo-pill__logo {
+          flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+        }
+        .ref-logo-pill__img {
+          width: 70%;
+          max-height: 44px;
+          object-fit: contain;
+          opacity: 0.55;
+          transition: opacity 0.2s;
+        }
+        .ref-logo-pill[data-active="true"] .ref-logo-pill__logo {
+          width: auto;
+        }
+        .ref-logo-pill[data-active="true"] .ref-logo-pill__img {
+          width: auto;
+          height: 32px;
+        }
+        .ref-logo-pill[data-active="true"] .ref-logo-pill__img {
+          opacity: 1;
+        }
+        .ref-logo-pill__body {
+          flex: 1 1 0;
+          min-width: 0;
+          overflow: hidden;
+          opacity: 0;
+          max-width: 0;
+          transition: opacity 0.25s ease 0.05s, max-width 0.35s ease;
+        }
+        .ref-logo-pill[data-active="true"] .ref-logo-pill__body {
+          opacity: 1;
+          max-width: 500px;
+        }
+        .ref-logo-pill__desc {
+          font: var(--body-sm);
+          color: var(--text-body);
+          line-height: 1.55;
+          margin: 0 0 var(--space-2) 0;
+          display: -webkit-box;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        .ref-logo-pill__link {
+          font: var(--body-sm);
+          color: var(--blue-600);
+          text-decoration: none;
+          white-space: nowrap;
+        }
+        .ref-logo-pill__link:hover {
+          border-bottom: 1px solid var(--blue-600);
+        }
+        @media (max-width: 600px) {
+          .ref-logos-row {
+            flex-direction: column;
+          }
+          .ref-logo-pill[data-active="true"] {
+            flex: 1 1 auto;
+          }
+          .ref-logo-pill__body {
+            max-width: 0;
+          }
+          .ref-logo-pill[data-active="true"] .ref-logo-pill__body {
+            max-width: 100%;
+          }
+        }
+      `}</style>
+    </>
+  );
+}
 
 export default function BlogPostClient({ slug }: { slug: string }) {
   const post = getPostBySlug(slug)!;
@@ -260,6 +405,99 @@ export default function BlogPostClient({ slug }: { slug: string }) {
             padding: 20px !important;
           }
         }
+        @media (max-width: 800px) {
+          .fig-metric-strip {
+            grid-template-columns: 1fr !important;
+          }
+          .fig-metric-strip > div {
+            border-left: 0 !important;
+            padding-left: var(--space-4) !important;
+          }
+          .fig-metric-strip > div + div {
+            border-top: 1px solid var(--border-hairline);
+          }
+          .fig-conversion {
+            padding: var(--space-6) !important;
+          }
+        }
+        .blog-case-study {
+          border-top: 1px solid var(--border-hairline);
+          max-width: 700px;
+        }
+        .blog-case-study:last-of-type {
+          border-bottom: 1px solid var(--border-hairline);
+          margin-bottom: var(--space-8);
+        }
+        .blog-case-study__summary {
+          list-style: none;
+          cursor: pointer;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: var(--space-6);
+          padding: var(--space-6) 0;
+        }
+        .blog-case-study__summary::-webkit-details-marker { display: none; }
+        .blog-case-study__summary::marker { content: ""; }
+        .blog-case-study__heading {
+          display: block;
+          min-width: 0;
+        }
+        .blog-case-study__company {
+          display: block;
+          font-family: var(--font-display);
+          font-size: clamp(22px, 2.6vw, 26px);
+          font-weight: 600;
+          line-height: 1.25;
+          letter-spacing: -0.5px;
+          color: var(--text-strong);
+        }
+        .blog-case-study__deck {
+          display: block;
+          font: var(--body-md);
+          color: var(--text-muted);
+          line-height: 1.5;
+          margin-top: var(--space-2);
+        }
+        .blog-case-study__toggle {
+          width: 30px;
+          height: 30px;
+          border: 1px solid var(--border-hairline);
+          border-radius: 50%;
+          flex-shrink: 0;
+          display: grid;
+          place-items: center;
+          color: var(--blue-600);
+          font-family: Arial, sans-serif;
+          font-size: 23px;
+          line-height: 1;
+        }
+        .blog-case-study__toggle::before { content: "+"; }
+        .blog-case-study[open] .blog-case-study__toggle::before { content: "\\2212"; }
+        .blog-case-study__summary:hover .blog-case-study__company {
+          color: var(--blue-600);
+        }
+        .blog-case-study__body {
+          padding: 0 0 var(--space-6);
+        }
+        .blog-case-study__body p {
+          font: var(--body-md);
+          color: var(--text-body);
+          line-height: 1.85;
+          margin: 0 0 var(--space-4);
+        }
+        .blog-case-study__body p:last-child {
+          margin-bottom: 0;
+        }
+        .blog-case-study__body strong {
+          font-weight: 700;
+          color: var(--text-strong);
+        }
+        @media (max-width: 800px) {
+          .blog-case-study__company { font-size: 22px; }
+          .blog-case-study__summary { gap: var(--space-4); padding: var(--space-5) 0; }
+          .blog-case-study__deck { font-size: 15px; }
+        }
       `}</style>
 
       {/* Scroll progress bar */}
@@ -276,6 +514,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
         }}
       />
 
+      <AnnouncementBar tone="light" />
       <SiteNav active="Blog" tone="light" />
 
       {/* Breadcrumb */}
@@ -317,6 +556,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
       </div>
 
       {/* Hero image */}
+      {post.coverInHero !== false && (
       <div
         style={{
           maxWidth: 1200,
@@ -344,6 +584,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
+                objectPosition: post.coverPosition || "center",
               }}
             />
           ) : (
@@ -378,6 +619,7 @@ export default function BlogPostClient({ slug }: { slug: string }) {
           )}
         </div>
       </div>
+      )}
 
       {/* Post header */}
       <header
@@ -651,19 +893,35 @@ export default function BlogPostClient({ slug }: { slug: string }) {
             switch (block.type) {
               case "heading":
                 return (
-                  <h2
-                    key={i}
-                    id={block.id}
-                    style={{
-                      font: "var(--heading-1)",
-                      color: "var(--text-strong)",
-                      marginTop: i === 0 ? 0 : "var(--space-12)",
-                      marginBottom: "var(--space-4)",
-                      scrollMarginTop: 90,
-                    }}
-                  >
-                    {block.text}
-                  </h2>
+                  <div key={i}>
+                    {block.kicker && (
+                      <p
+                        style={{
+                          font: "var(--eyebrow)",
+                          letterSpacing: "var(--eyebrow-track)",
+                          textTransform: "uppercase",
+                          color: "var(--blue-600)",
+                          marginTop: i === 0 ? 0 : "var(--space-12)",
+                          marginBottom: "var(--space-3)",
+                        }}
+                      >
+                        {block.kicker}
+                      </p>
+                    )}
+                    <h2
+                      id={block.id}
+                      style={{
+                        font: "var(--heading-1)",
+                        color: "var(--text-strong)",
+                        marginTop: block.kicker ? 0 : (i === 0 ? 0 : "var(--space-12)"),
+                        marginBottom: "var(--space-4)",
+                        scrollMarginTop: 90,
+                        ...(block.kicker ? { paddingTop: "var(--space-6)", borderTop: "1px solid var(--border-hairline)" } : {}),
+                      }}
+                    >
+                      {block.text}
+                    </h2>
+                  </div>
                 );
               case "subheading":
                 return (
@@ -1539,7 +1797,33 @@ export default function BlogPostClient({ slug }: { slug: string }) {
                     {block.text}
                   </div>
                 );
-              case "references":
+              case "references": {
+                const hasLogos = block.items.some((r) => r.logo);
+                if (hasLogos) {
+                  return (
+                    <section
+                      key={i}
+                      style={{
+                        marginTop: "var(--space-10)",
+                        paddingTop: "var(--space-8)",
+                        borderTop: "1px solid var(--border-hairline)",
+                      }}
+                    >
+                      <h3
+                        style={{
+                          font: "var(--label)",
+                          letterSpacing: "var(--label-track)",
+                          textTransform: "uppercase",
+                          color: "var(--text-muted)",
+                          marginBottom: "var(--space-6)",
+                        }}
+                      >
+                        {block.label || "References"}
+                      </h3>
+                      <ReferenceLogos items={block.items} />
+                    </section>
+                  );
+                }
                 return (
                   <section
                     key={i}
@@ -1555,17 +1839,29 @@ export default function BlogPostClient({ slug }: { slug: string }) {
                         letterSpacing: "var(--label-track)",
                         textTransform: "uppercase",
                         color: "var(--text-muted)",
-                        marginBottom: "var(--space-4)",
+                        marginBottom: block.note ? "var(--space-2)" : "var(--space-4)",
                       }}
                     >
-                      References
+                      {block.label || "References"}
                     </h3>
+                    {block.note && (
+                      <p
+                        style={{
+                          font: "var(--body-sm)",
+                          color: "var(--text-muted)",
+                          lineHeight: 1.6,
+                          marginBottom: "var(--space-4)",
+                        }}
+                      >
+                        {block.note}
+                      </p>
+                    )}
                     <ol
                       style={{
                         margin: 0,
                         paddingLeft: "var(--space-5)",
                         display: "grid",
-                        gap: "var(--space-2)",
+                        gap: "var(--space-4)",
                       }}
                     >
                       {block.items.map((ref, j) => (
@@ -1577,6 +1873,17 @@ export default function BlogPostClient({ slug }: { slug: string }) {
                             lineHeight: 1.6,
                           }}
                         >
+                          {ref.title && (
+                            <strong
+                              style={{
+                                display: "block",
+                                color: "var(--text-strong)",
+                                marginBottom: 4,
+                              }}
+                            >
+                              {ref.title}
+                            </strong>
+                          )}
                           <a
                             href={ref.url}
                             target="_blank"
@@ -1588,11 +1895,23 @@ export default function BlogPostClient({ slug }: { slug: string }) {
                           >
                             {ref.text}
                           </a>
+                          {ref.description && (
+                            <span
+                              style={{
+                                display: "block",
+                                marginTop: 4,
+                                color: "var(--text-muted)",
+                              }}
+                            >
+                              {ref.description}
+                            </span>
+                          )}
                         </li>
                       ))}
                     </ol>
                   </section>
                 );
+              }
               case "figure-comparison":
                 return (
                   <figure
@@ -2116,6 +2435,210 @@ export default function BlogPostClient({ slug }: { slug: string }) {
                     </figcaption>
                   </figure>
                 );
+              case "case-study":
+                return (
+                  <details
+                    key={i}
+                    className="blog-case-study"
+                  >
+                    <summary className="blog-case-study__summary">
+                      <span className="blog-case-study__heading">
+                        <span className="blog-case-study__company">{block.company}</span>
+                        <span className="blog-case-study__deck">{block.deck}</span>
+                      </span>
+                      <span className="blog-case-study__toggle" aria-hidden="true" />
+                    </summary>
+                    <div className="blog-case-study__body">
+                      {block.body.map((para, j) => (
+                        <p
+                          key={j}
+                          dangerouslySetInnerHTML={{ __html: para }}
+                        />
+                      ))}
+                    </div>
+                  </details>
+                );
+              case "figure-conversion":
+                return (
+                  <figure
+                    key={i}
+                    className="fig-conversion"
+                    style={{
+                      margin: "var(--space-6) 0 var(--space-2)",
+                      background: "var(--blue-850)",
+                      border: "1px solid var(--blue-800)",
+                      borderRadius: "var(--radius-lg)",
+                      overflow: "hidden",
+                      color: "var(--paper-050)",
+                      padding: "var(--space-8) var(--space-8) var(--space-6)",
+                    }}
+                  >
+                    <div
+                      style={{
+                        font: "var(--label)",
+                        letterSpacing: "var(--label-track)",
+                        textTransform: "uppercase",
+                        color: "rgba(212,220,255,.7)",
+                        marginBottom: "var(--space-5)",
+                      }}
+                    >
+                      {block.label}
+                    </div>
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "baseline",
+                        gap: 18,
+                        marginBottom: "var(--space-3)",
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontFamily: "var(--font-display)",
+                          fontSize: "clamp(32px, 4vw, 42px)",
+                          color: "rgba(212,220,255,.5)",
+                        }}
+                      >
+                        {block.startValue}
+                      </span>
+                      <span
+                        style={{
+                          color: "rgba(212,220,255,.5)",
+                          fontSize: 28,
+                        }}
+                      >
+                        &#8599;
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: "var(--font-display)",
+                          fontSize: "clamp(56px, 7vw, 80px)",
+                          letterSpacing: "-0.03em",
+                          lineHeight: 0.9,
+                        }}
+                      >
+                        {block.endValue}
+                      </span>
+                    </div>
+                    <p
+                      style={{
+                        font: "var(--body-sm)",
+                        color: "rgba(212,220,255,.6)",
+                        margin: "0 0 var(--space-6)",
+                      }}
+                    >
+                      {block.description}
+                    </p>
+                    <div style={{ display: "grid", gap: 10 }}>
+                      {block.bars.map((bar, bi) => (
+                        <div
+                          key={bi}
+                          style={{
+                            display: "grid",
+                            gridTemplateColumns: "70px 1fr 36px",
+                            gap: 12,
+                            alignItems: "center",
+                            font: "var(--body-sm)",
+                          }}
+                        >
+                          <span style={{ color: "rgba(212,220,255,.6)" }}>
+                            {bar.label}
+                          </span>
+                          <div
+                            style={{
+                              height: 7,
+                              background: "rgba(255,255,255,.12)",
+                              borderRadius: 3,
+                            }}
+                          >
+                            <div
+                              style={{
+                                height: "100%",
+                                width: `${bar.percent}%`,
+                                background:
+                                  bi === 0
+                                    ? "rgba(164,186,164,.6)"
+                                    : "var(--blue-300)",
+                                borderRadius: 3,
+                              }}
+                            />
+                          </div>
+                          <span style={{ textAlign: "right" }}>
+                            {bar.display}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                    <p
+                      style={{
+                        font: "var(--body-sm)",
+                        color: "rgba(212,220,255,.45)",
+                        borderTop: "1px solid rgba(255,255,255,.12)",
+                        paddingTop: "var(--space-4)",
+                        marginTop: "var(--space-5)",
+                        marginBottom: 0,
+                        lineHeight: 1.6,
+                      }}
+                    >
+                      {block.footnote}
+                    </p>
+                  </figure>
+                );
+              case "figure-metric-strip":
+                return (
+                  <div
+                    key={i}
+                    className="fig-metric-strip"
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: `repeat(${block.metrics.length}, 1fr)`,
+                      borderTop: "1px solid var(--border-hairline)",
+                      borderBottom: "1px solid var(--border-hairline)",
+                      margin: "0 0 var(--space-8)",
+                    }}
+                  >
+                    {block.metrics.map((m, mi) => (
+                      <div
+                        key={mi}
+                        style={{
+                          padding: "var(--space-5) var(--space-4)",
+                          display: "flex",
+                          gap: 14,
+                          alignItems: "center",
+                          ...(mi > 0
+                            ? {
+                                borderLeft:
+                                  "1px solid var(--border-hairline)",
+                                paddingLeft: "var(--space-6)",
+                              }
+                            : {}),
+                        }}
+                      >
+                        <strong
+                          style={{
+                            fontFamily: "var(--font-display)",
+                            fontSize: "clamp(28px, 3vw, 38px)",
+                            letterSpacing: "-0.02em",
+                            whiteSpace: "nowrap",
+                            color: "var(--text-strong)",
+                          }}
+                        >
+                          {m.value}
+                        </strong>
+                        <span
+                          style={{
+                            font: "var(--body-sm)",
+                            lineHeight: 1.5,
+                            maxWidth: 120,
+                            color: "var(--text-muted)",
+                          }}
+                        >
+                          {m.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                );
               case "invitation":
                 return (
                   <section
@@ -2490,16 +3013,30 @@ export default function BlogPostClient({ slug }: { slug: string }) {
                       overflow: "hidden",
                     }}
                   >
-                    <div
-                      style={{
-                        position: "absolute",
-                        inset: 0,
-                        background: "url(/assets/grain-512.png) repeat",
-                        backgroundSize: "512px 512px",
-                        opacity: 0.06,
-                        mixBlendMode: "soft-light",
-                      }}
-                    />
+                    {rp.coverImage ? (
+                      <img
+                        src={rp.coverImage}
+                        alt={rp.title}
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                        }}
+                      />
+                    ) : (
+                      <div
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          background: "url(/assets/grain-512.png) repeat",
+                          backgroundSize: "512px 512px",
+                          opacity: 0.06,
+                          mixBlendMode: "soft-light",
+                        }}
+                      />
+                    )}
                   </div>
                   <div
                     style={{
