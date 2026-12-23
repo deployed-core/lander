@@ -1,36 +1,63 @@
 import { Resend } from "resend";
 import { NextRequest, NextResponse } from "next/server";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 interface ContactForm {
-  email: string;
-  firstName: string;
-  lastName: string;
-  jobTitle: string;
-  phone: string;
-  company: string;
-  industry: string;
-  companySize: string;
-  country: string;
+	email: string;
+	firstName: string;
+	lastName: string;
+	jobTitle: string;
+	phone: string;
+	company: string;
+	industry: string;
+	companySize: string;
+	country: string;
 }
 
 export async function POST(req: NextRequest) {
-  try {
-    const body: ContactForm = await req.json();
+	try {
+		const apiKey = process.env.RESEND_API_KEY;
+		if (!apiKey) {
+			return NextResponse.json(
+				{ error: "Contact form is not configured" },
+				{ status: 503 },
+			);
+		}
+		const resend = new Resend(apiKey);
+		const body: ContactForm = await req.json();
 
-    const { email, firstName, lastName, jobTitle, phone, company, industry, companySize, country } = body;
+		const {
+			email,
+			firstName,
+			lastName,
+			jobTitle,
+			phone,
+			company,
+			industry,
+			companySize,
+			country,
+		} = body;
 
-    if (!email || !firstName || !lastName || !company || !industry || !companySize || !country) {
-      return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
-    }
+		if (
+			!email ||
+			!firstName ||
+			!lastName ||
+			!company ||
+			!industry ||
+			!companySize ||
+			!country
+		) {
+			return NextResponse.json(
+				{ error: "Missing required fields" },
+				{ status: 400 },
+			);
+		}
 
-    await resend.emails.send({
-      from: "Deployed.md Contact <noreply@deployed.md>",
-      to: "contact@deployed.md",
-      replyTo: email,
-      subject: `New enquiry from ${firstName} ${lastName} at ${company}`,
-      html: `
+		await resend.emails.send({
+			from: "Deployed.md Contact <noreply@deployed.md>",
+			to: "contact@deployed.md",
+			replyTo: email,
+			subject: `New enquiry from ${firstName} ${lastName} at ${company}`,
+			html: `
         <h2>New Contact Request</h2>
         <table style="border-collapse:collapse;font-family:sans-serif;">
           <tr><td style="padding:6px 12px;font-weight:600;">Name</td><td style="padding:6px 12px;">${firstName} ${lastName}</td></tr>
@@ -43,11 +70,14 @@ export async function POST(req: NextRequest) {
           <tr><td style="padding:6px 12px;font-weight:600;">Country</td><td style="padding:6px 12px;">${country}</td></tr>
         </table>
       `,
-    });
+		});
 
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error("Contact form error:", error);
-    return NextResponse.json({ error: "Failed to send message" }, { status: 500 });
-  }
+		return NextResponse.json({ success: true });
+	} catch (error) {
+		console.error("Contact form error:", error);
+		return NextResponse.json(
+			{ error: "Failed to send message" },
+			{ status: 500 },
+		);
+	}
 }
