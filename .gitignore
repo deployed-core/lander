@@ -36,3 +36,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Prepared Google Apps Script for the local healthcare form
+/.healthcare/
