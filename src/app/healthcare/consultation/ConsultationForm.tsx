@@ -1,11 +1,11 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { getCountryCallingCode, type CountryCode } from "libphonenumber-js/min";
 import { interests, sizes, validateEnquiry } from "@/data/healthcare";
 import {
   Check, TrendingUp, ChartNoAxesCombined, Heart, RefreshCw, ClipboardList,
-  Activity, Users, Sparkles, CircleCheck, ArrowUpRight, ChevronDown,
+  Activity, Users, Sparkles, CircleCheck, ChevronDown, X,
 } from "lucide-react";
 import s from "./consultation.module.css";
 
@@ -15,11 +15,26 @@ export default function ConsultationForm({ countries }: {
   countries: { code: CountryCode; name: string; dial: string }[];
 }) {
   const requestId = useRef<string>();
+  const confirmation = useRef<HTMLDialogElement>(null);
+  const submitButton = useRef<HTMLButtonElement>(null);
   const [country, setCountry] = useState<CountryCode>("IN");
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [count, setCount] = useState(0);
   const [error, setError] = useState("");
   const [invalid, setInvalid] = useState<string>();
+
+  useEffect(() => {
+    if (state === "sent") confirmation.current?.showModal();
+  }, [state]);
+
+  function dismissConfirmation() {
+    submitButton.current?.form?.reset();
+    requestId.current = undefined;
+    setCountry("IN");
+    setCount(0);
+    setState("idle");
+    submitButton.current?.focus({ preventScroll: true });
+  }
 
   function feedback(field: string) {
     if (invalid !== field) return null;
@@ -57,22 +72,10 @@ export default function ConsultationForm({ countries }: {
         return;
       }
       setState("sent");
-      document.getElementById("form")?.scrollIntoView();
     } catch {
       setError("We couldn’t send your enquiry. Please try again or email contact@deployed.md.");
       setState("idle");
     }
-  }
-
-  if (state === "sent") {
-    return (
-      <div className={s.success} role="status">
-        <CircleCheck size={42} strokeWidth={1.5} aria-hidden="true" />
-        <h3>Thank you for getting in touch.</h3>
-        <p>Our team will reach out to discuss AI opportunities for your organisation.</p>
-        <a href="#possibilities">Explore the possibilities ↑</a>
-      </div>
-    );
   }
 
   const sending = state === "sending";
@@ -124,10 +127,13 @@ export default function ConsultationForm({ countries }: {
               {feedback("organisation")}
             </label>
             <label>Organisation size
-              <select name="size" required defaultValue="">
-                <option value="" disabled>Select size</option>
-                {sizes.map((size) => <option key={size} value={size}>{size} employees</option>)}
-              </select>
+              <span className={s.sizeSelect}>
+                <select name="size" required defaultValue="">
+                  <option value="" disabled>Select size</option>
+                  {sizes.map((size) => <option key={size} value={size}>{size} employees</option>)}
+                </select>
+                <ChevronDown size={16} aria-hidden="true" />
+              </span>
               {feedback("size")}
             </label>
           </div>
@@ -152,8 +158,13 @@ export default function ConsultationForm({ countries }: {
             {feedback("email")}
           </label>
           {error && !invalid && <div role="alert" className={s.error}>{error}</div>}
-          <button className={s.button} type="submit" disabled={sending}>
-            {sending ? "Sending…" : <>Discover My AI Opportunities <ArrowUpRight size={20} aria-hidden="true" /></>}
+          <button ref={submitButton} className={s.button} type="submit" disabled={sending}>
+            {sending ? "Sending…" : (
+              <>
+                Discover My AI Opportunities
+                <img src="/assets/icon-arrow-white.png" alt="" width={13} height={12} />
+              </>
+            )}
           </button>
         </div>
         <div className={s.consent}>
@@ -161,6 +172,29 @@ export default function ConsultationForm({ countries }: {
           <p>By submitting, you agree to be contacted regarding your enquiry. <a href="https://www.deployed.md/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></p>
         </div>
       </fieldset>
+      <dialog
+        ref={confirmation}
+        className={s.success}
+        aria-labelledby="confirmation-title"
+        aria-describedby="confirmation-message"
+        onClose={dismissConfirmation}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <div>
+          <button type="button" className={s.close} aria-label="Close confirmation"
+            onClick={() => confirmation.current?.close()}>
+            <X size={20} aria-hidden="true" />
+          </button>
+          <CircleCheck size={44} strokeWidth={1.5} aria-hidden="true" />
+          <h3 id="confirmation-title">Thank you for getting in touch.</h3>
+          <p id="confirmation-message">Our team will reach out to discuss AI opportunities for your organisation.</p>
+          <button type="button" className={s.button} onClick={() => confirmation.current?.close()}>
+            Done
+          </button>
+        </div>
+      </dialog>
     </form>
   );
 }
