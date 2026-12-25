@@ -6,7 +6,7 @@ import Illustration from "./Illustration";
 import HeroFilm from "./HeroFilm";
 import s from "./consultation.module.css";
 
-const title = "Deployed | AI Automation for Visionary Healthcare Leaders";
+const title = "Deployed | Building reliable AI for Healthcare Technology";
 const description = "Deployed helps doctors automate patient enquiries, follow-ups and clinical documentation around the way their practice already works.";
 const url = "https://healthcare.deployed.md/";
 const ogImage = "https://healthcare.deployed.md/images/healthcare-og.jpg";
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Deployed | AI Automation for Healthcare Practices",
+    title: "Deployed | Building reliable AI for Healthcare Technology",
     description: "Helping doctors spend less time managing routine work and more time caring for patients through practical AI automation.",
     images: [{ url: ogImage, alt: ogImageAlt }],
   },
@@ -109,7 +109,7 @@ export default function ConsultationPage() {
             </header>
             <div className={s.intro}>
               <div className={s.eyebrow}><Pulse />Deployed for healthcare</div>
-              <h1 id="headline">Your practice has grown.<br /> <em>Your time hasn't.</em></h1>
+              <h1 id="headline">Building reliable AI<br /> for <em>Healthcare Technology</em></h1>
               <p>While you're seeing patients, enquiries go unanswered, follow-ups get delayed and documentation builds up.</p>
               <p>Deployed brings AI into your everyday operations so your team can spend more time caring for patients and less time managing routine work.</p>
               <ConsultationLink>Request a Free Consultation</ConsultationLink>
