@@ -1,6 +1,6 @@
 "use client";
 
-import type { MouseEvent } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import s from "./consultation.module.css";
 
 function scrollToForm(event: MouseEvent<HTMLAnchorElement>) {
@@ -18,7 +18,7 @@ function scrollToForm(event: MouseEvent<HTMLAnchorElement>) {
   });
 }
 
-export default function ConsultationLink({ children }: { children: string }) {
+export default function ConsultationLink({ children }: { children: ReactNode }) {
   return (
     <a className={s.button} href="#form" onClick={scrollToForm}>
       {children}

@@ -4,12 +4,12 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { getCountryCallingCode, type CountryCode } from "libphonenumber-js/min";
 import { interests, sizes, validateEnquiry } from "@/data/healthcare";
 import {
-  Check, TrendingUp, ChartNoAxesCombined, Heart, RefreshCw, ClipboardList,
+  Check, Phone, ChartNoAxesCombined, Heart, RefreshCw, ClipboardList,
   Activity, Users, Sparkles, CircleCheck, ChevronDown, X,
 } from "lucide-react";
 import s from "./consultation.module.css";
 
-const icons = [TrendingUp, ChartNoAxesCombined, Heart, RefreshCw, ClipboardList, Activity, Users, Sparkles];
+const icons = [Phone, ChartNoAxesCombined, Heart, RefreshCw, ClipboardList, Activity, Users, Sparkles];
 
 export default function ConsultationForm({ countries }: {
   countries: { code: CountryCode; name: string; dial: string }[];
@@ -67,13 +67,13 @@ export default function ConsultationForm({ countries }: {
       });
       const reply = await response.json();
       if (!response.ok || !reply.success) {
-        setError(reply.error || "Please try again or email contact@deployed.md.");
+        setError("We couldn't submit your request. Please try again.");
         setState("idle");
         return;
       }
       setState("sent");
     } catch {
-      setError("We couldn’t send your enquiry. Please try again or email contact@deployed.md.");
+      setError("We couldn't submit your request. Please try again.");
       setState("idle");
     }
   }
@@ -93,9 +93,9 @@ export default function ConsultationForm({ countries }: {
         }
       }}>
       <fieldset disabled={sending}>
-        <legend>What would you like to achieve with AI?</legend>
+        <legend>Where does your practice need help?</legend>
         <div className={s.hint}>
-          Select all that interest you.
+          Select all that apply.
           <span aria-live="polite">{count > 0 && `${count} selected`}</span>
         </div>
         {feedback("interests")}
@@ -115,18 +115,18 @@ export default function ConsultationForm({ countries }: {
       </fieldset>
 
       <fieldset disabled={sending}>
-        <legend>Tell us a little about yourself.</legend>
+        <legend>Your practice details</legend>
         <div className={s.fields}>
           <label>Full name
-            <input name="name" autoComplete="name" placeholder="Enter your name" maxLength={100} required />
+            <input name="name" autoComplete="name" placeholder="Enter your full name" maxLength={100} required />
             {feedback("name")}
           </label>
           <div className={s.row}>
-            <label>Clinic / Organisation
-              <input name="organisation" autoComplete="organization" placeholder="Enter organisation name" maxLength={160} required />
+            <label>Practice / Clinic name
+              <input name="organisation" autoComplete="organization" placeholder="Enter your practice name" maxLength={160} required />
               {feedback("organisation")}
             </label>
-            <label>Organisation size
+            <label>Practice size
               <span className={s.sizeSelect}>
                 <select name="size" required defaultValue="">
                   <option value="" disabled>Select size</option>
@@ -149,27 +149,27 @@ export default function ConsultationForm({ countries }: {
                   ))}
                 </select>
               </div>
-              <input type="tel" id="phone" name="phone" autoComplete="tel-national" placeholder="Phone number" maxLength={30} required />
+              <input type="tel" id="phone" name="phone" autoComplete="tel-national" placeholder="Enter your phone number" maxLength={30} required />
             </div>
             {feedback("phone")}
           </div>
           <label>Email address
-            <input type="email" name="email" autoComplete="email" placeholder="Enter your email" maxLength={254} required />
+            <input type="email" name="email" autoComplete="email" placeholder="Enter your email address" maxLength={254} required />
             {feedback("email")}
           </label>
           {error && !invalid && <div role="alert" className={s.error}>{error}</div>}
           <button ref={submitButton} className={s.button} type="submit" disabled={sending}>
-            {sending ? "Sending…" : (
+            {sending ? "Submitting your request..." : (
               <>
-                Discover My AI Opportunities
+                Request a Free Consultation
                 <img src="/assets/icon-arrow-white.png" alt="" width={13} height={12} />
               </>
             )}
           </button>
         </div>
         <div className={s.consent}>
-          <p>No commitment required. Our team will reach out to discuss opportunities relevant to your organisation.</p>
-          <p>By submitting, you agree to be contacted regarding your enquiry. <a href="https://www.deployed.md/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></p>
+          <p>No commitment required. We'll contact you to discuss the challenges you've selected.</p>
+          <p>By submitting, you agree to be contacted about your enquiry. <a href="https://www.deployed.md/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></p>
         </div>
       </fieldset>
       <dialog
@@ -189,7 +189,7 @@ export default function ConsultationForm({ countries }: {
           </button>
           <CircleCheck size={44} strokeWidth={1.5} aria-hidden="true" />
           <h3 id="confirmation-title">Thank you for getting in touch.</h3>
-          <p id="confirmation-message">Our team will reach out to discuss AI opportunities for your organisation.</p>
+          <p id="confirmation-message">Our team will contact you to discuss your practice, the challenges you've selected and how we can help.</p>
           <button type="button" className={s.button} onClick={() => confirmation.current?.close()}>
             Done
           </button>

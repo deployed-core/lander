@@ -113,10 +113,12 @@ html:has(.success[open]) { overflow: hidden; }
 
 .intro p {
   font: var(--body-lg);
-  max-width: 525px;
+  max-width: 540px;
   text-wrap: pretty;
   color: rgba(255,255,255,.92);
 }
+.intro p + p { margin-top: 14px; }
+.ctaShort { display: none; }
 
 .intro .button { margin-top: 32px; }
 .intro small {
@@ -150,7 +152,7 @@ html:has(.success[open]) { overflow: hidden; }
 .possibilities { padding-block: clamp(54px, 6vw, 88px); }
 .ideasIntro { text-align: center; }
 .ideasIntro .eyebrow { justify-content: center; }
-.ideasIntro h2 { margin: 18px auto 36px; max-width: 24ch; text-wrap: balance; }
+.ideasIntro h2 { margin: 18px auto 36px; max-width: 22ch; text-wrap: balance; }
 .list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -189,7 +191,7 @@ html:has(.success[open]) { overflow: hidden; }
 .art span { position: absolute; left: 16px; top: 13px; font: var(--mono-md); color: var(--blue-600); }
 .scene { height: clamp(98px, 8vw, 124px); color: var(--blue-700); position: relative; padding: 6px 0; }
 .badge { transform-origin: 130px 67px; transition: transform var(--dur-slow) var(--ease-out); }
-.list h3 { font: 500 clamp(19px, 1.48vw, 23px)/1.23 var(--font-ui); letter-spacing: -.025em; margin: 20px 16px 9px; text-wrap: pretty; }
+.list h3 { font: 500 clamp(19px, 1.48vw, 23px)/1.28 var(--font-ui); letter-spacing: -.025em; margin: 20px 16px 9px; text-wrap: pretty; }
 .list p { margin-inline: 16px; color: var(--grey-600); text-wrap: pretty; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -199,19 +201,21 @@ html:has(.success[open]) { overflow: hidden; }
 
 .expertise {
   margin-top: 24px;
-  padding: clamp(28px, 3.5vw, 52px);
+  padding: clamp(32px, 3.8vw, 56px);
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1.15fr) auto;
   align-items: center;
-  gap: 14px 8%;
+  gap: 16px 7%;
   border-radius: 18px;
   color: var(--blue-100);
   background: linear-gradient(100deg, var(--blue-900) 8%, rgba(0,16,51,.93) 53%, rgba(0,16,51,.48)), url(/assets/healthcare-slot2.png) center/cover;
 }
 
 .expertise h3, .success h3 { font: var(--display-3); letter-spacing: -.02em; }
-.expertise h3 { color: white; }
-.expertise p + p { margin-top: 8px; }
+.expertise h3 { color: white; max-width: 22ch; text-wrap: pretty; }
+.expertise p + p { margin-top: 10px; }
+.expertise .proof { margin-top: 12px; color: var(--blue-200); }
+.expertise .proof a { color: inherit; text-decoration: underline; text-underline-offset: .22em; }
 .expertise .button { grid-area: 1 / 2 / 3 / 3; background: var(--paper-050); color: var(--blue-950); }
 .expertise .button:hover { background: white; color: var(--blue-600); }
 
@@ -238,7 +242,7 @@ html:has(.success[open]) { overflow: hidden; }
 .formHeader { margin-bottom: clamp(32px, 5svh, 72px); }
 .formHeader a { display: block; width: fit-content; }
 .invite { display: grid; align-items: center; grid-template-columns: 1.1fr 1fr; gap: 5%; }
-.invite h2 { color: white; font-size: clamp(42px, 4vw, 62px); max-width: 19ch; text-wrap: balance; }
+.invite h2 { color: white; font-size: clamp(42px, 4vw, 62px); max-width: 18ch; text-wrap: balance; }
 .invite em { color: var(--blue-200); }
 .invite p { color: var(--blue-100); max-width: 46ch; font-size: clamp(16px,1.22vw,19px); text-wrap: pretty; }
 
@@ -461,8 +465,17 @@ html:has(.success[open]) { overflow: hidden; }
   .track { width: 64px; }
 }
 
+@media (max-width: 430px) {
+  .ctaFull { display: none; }
+  .ctaShort { display: inline; }
+}
+
 @media (max-width: 390px) {
-  .intro h1 br { display: none; }
   .track { display: none; }
   .intro { padding-top: 70px; }
+  .intro h1 { font-size: clamp(34px, 9.2vw, 48px); }
+}
+
+@media (max-width: 360px) {
+  .intro h1 { font-size: 28px; letter-spacing: -.03em; }
 }
